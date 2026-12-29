@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src data:">
+<title>Sosáč • Instalace pro Samsung TV</title>
+<style>
+* { box-sizing:border-box }
+:root { color-scheme:dark; --accent:#ffb34e; --muted:#b4bac8; --mint:#68dcc2 }
+body { background:#0f121a; color:#fafafa; font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  margin:auto; padding:24px 28px 0; max-width:790px }
+header, form, .row, button { display:flex; align-items:center; gap:12px }
+header { margin-bottom:14px }
+h1,h2,p { margin:0 }
+h1 { font-size:25px; letter-spacing:-.7px; line-height:1.25 }
+h2 { font-size:17px; letter-spacing:-.25px }
+p { color:var(--muted); font-size:14px; overflow-wrap:anywhere }
+header p { margin-top:3px }
+#version,#tvVersion { color:var(--accent); font-weight:600 }
+section { display:grid; grid-template-columns:30px minmax(0,1fr); gap:14px;
+  background:#1b202b; border-radius:14px; padding:14px 18px; margin-bottom:10px }
+svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.7;
+  stroke-linecap:round; stroke-linejoin:round; color:var(--accent) }
+section>svg { margin:1px auto }
+.row { justify-content:space-between; flex-wrap:wrap; gap:10px }
+.row p, h2+p, #device, #trust { margin-top:4px }
+#ips { display:block; background:#10141d; color:var(--accent); font:600 19px/1.4 ui-monospace,Consolas,monospace;
+  text-align:center; border-radius:9px; padding:8px; margin:11px 0; user-select:all; overflow-wrap:anywhere }
+button,input { padding:10px 16px; border:0; border-radius:9px; font:inherit; color:inherit; background:#303644 }
+button { font-weight:600; cursor:pointer; transition:.18s; justify-content:center; gap:8px; font-size:14px }
+button:hover { background:#404552 }
+button:disabled { opacity:.5; cursor:default }
+button:focus-visible,input:focus { outline:2px solid var(--accent); outline-offset:3px }
+button svg { width:18px; height:18px; color:inherit; stroke-width:2 }
+.primary { color:#16120e; background:var(--accent) }
+.primary:hover:enabled { background:#ffcb82 }
+.link { background:none; color:var(--accent); padding:3px 0; font-size:13px; font-weight:500; text-align:left }
+.link:hover { background:none; text-decoration:underline }
+#devices { display:flex; flex-wrap:wrap; gap:8px }
+#devices:not(:empty), #fallback { margin-top:12px }
+input { min-width:0; flex:1; background:#10141d }
+form { margin-top:8px }
+#device,#status { color:var(--mint); font-weight:600 }
+#file.selected { color:white }
+details { margin-top:7px; font-size:14px }
+summary { color:var(--accent); cursor:pointer; font-weight:600 }
+summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+details p { margin-top:7px }
+b { color:#f3f5fa }
+#info.known { color:var(--mint) }
+#info.warning { color:#ffcb82 }
+#ips { margin:7px 0; padding:5px }
+section:last-of-type { margin-bottom:0 }
+section, input, button, summary { scroll-margin-bottom:130px }
+#status.error { color:#ffb893 }
+p:empty { display:none }
+footer { position:sticky; bottom:0; background:#0f121a; padding:14px 0 20px }
+#status { margin-bottom:10px }
+#install { width:100%; font-size:15px; padding:13px }
+@media(max-width:600px) { body { padding:18px 16px 0 } section { padding:14px; gap:9px } }
+</style>
+</head>
+<body>
+<header>
+  <img id="logo" width="54" height="54" alt="">
+  <div><h1>Instalace na Samsung TV</h1><p>Sosáč Player · <span id="version"></span></p></div>
+</header>
+<section>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="2"/><path d="M4 17 2 20h20l-2-3M10 17h4"/></svg>
+  <div>
+    <h2>1. Připravte televizi</h2>
+    <p>Připojte TV a počítač ke stejné síti. Na TV otevřete <b>Aplikace</b>, zadejte <b>12345</b> a zapněte <b>Developer Mode</b>. Do pole <b>Host PC IP</b> opište IP tohoto počítače:</p>
+    <strong id="ips"></strong>
+    <p>Potvrďte <b>OK</b> a podržte vypínač na ovladači, dokud se TV nerestartuje.</p>
+    <details><summary>Kód 12345 nereaguje nebo vidím více adres</summary>
+      <p>Na některých modelech otevřete <b>Aplikace → Nastavení aplikací</b>. Čísla zadejte ovladačem nebo číselnou klávesnicí na obrazovce. Po restartu ověřte v Aplikacích nápis <b>Develop Mode</b>.</p>
+      <p>Pokud je adres více, vyberte adresu počítače ze stejné sítě jako TV. Při další instalaci stačí ověřit, že režim zůstal zapnutý a adresa se nezměnila.</p>
+    </details>
+  </div>
+</section>
+<section>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+  <div>
+    <div class="row">
+      <div><h2>2. Připojte televizi</h2><button class="link" id="manual" aria-expanded="false" aria-controls="fallback">Zadat IP ručně</button></div>
+      <button id="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Vyhledat televizi</button>
+    </div>
+    <div id="devices"></div>
+    <div id="fallback" hidden>
+      <p>Sem zadejte <b>IP televize</b>. Najdete ji na TV v nabídce Síť → Stav sítě → Nastavení IP.</p>
+      <form><input id="ip" aria-label="IP adresa televize" required placeholder="192.168.1.25" autocomplete="off"><button id="check">Ověřit TV</button></form>
+    </div>
+    <p id="device"></p>
+    <details><summary>Televizi se nedaří připojit</summary>
+      <p>Zkontrolujte adresu počítače v kroku 1 a po změně TV restartujte. Pokud vyhledávání nepomůže, zvolte <b>Zadat IP ručně</b>.</p>
+      <p>Na Macu otevřete <b>Nastavení systému → Soukromí a zabezpečení → Místní síť</b>. Povolte Sosac TV Installer a znovu ho spusťte. Pokud v seznamu chybí a vidíte tlačítko +, přidejte jím tuto aplikaci.</p>
+    </details>
+  </div>
+</section>
+<section>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6M9 17h4"/></svg>
+  <div>
+    <div class="row">
+      <div><h2>3. Vyberte aplikaci pro Tizen</h2><p id="tvVersion"></p></div>
+      <button id="choose"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l2 3h9v11zM3 11h18"/></svg>Vybrat</button>
+    </div>
+    <p id="file">Vyberte SosacPlayer-Tizen.zip a nechte ho zabalený. Podporován je i WGT do 32 MB.</p><p id="trust"></p>
+  </div>
+</section>
+<section>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6zM8 12l3 3 5-6"/></svg>
+  <div>
+    <h2>4. Podepište aplikaci a nahrajte ji do TV</h2>
+    <p id="info">Při první instalaci se po kliknutí na tlačítko dole přihlaste v prohlížeči k účtu Samsung Developers. Potom se vraťte sem a nechte TV zapnutou.</p>
+    <details><summary>Musí být na TV stejný účet Samsung?</summary>
+      <p>Samsung ve svém návodu shodu účtů neuvádí jako podmínku. Pro certifikát použijte svůj účet <b>Samsung Developers</b>. Instalátor automaticky předá Samsungu identifikátor vybrané TV (DUID). Heslo zadávejte pouze na stránce Samsungu.</p>
+      <p><b>Při aktualizaci</b> použijte počítač a uživatelský profil z první instalace. Původní podpis je tu uložený zašifrovaně. Samotné přihlášení ke stejnému účtu ho neobnoví.</p>
+    </details>
+  </div>
+</section>
+<footer>
+  <p role="status" id="status"></p>
+  <button class="primary" id="install" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5"/></svg>Podepsat a nainstalovat</button>
+</footer>
+<script src="ui.js"></script>
+</body>
+</html>

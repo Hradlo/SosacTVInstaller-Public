@@ -1,0 +1,9 @@
+Sosáč TV Installer — Copyright 2026 Hradlo
+GPL-3.0-only. Distributed without warranty. See tizen.js-LICENSE.txt.
+Source and build instructions: https://github.com/Hradlo/SosacTVInstaller-Public
+
+Includes tizen.js by Reis Can (GPL-3.0-only), based on Samsung Electronics'
+webIDE-common-tizentv (Apache-2.0). See the corresponding dependency licenses,
+including tizen/LICENSE_APACHE2 and tizen/NOTICE.
+The Samsung CA certificates are public trust anchors from Samsung Certificate
+Extension. They do not contain device-specific credentials.
