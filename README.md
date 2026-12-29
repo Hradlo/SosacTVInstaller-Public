@@ -4,9 +4,9 @@ Neoficiální průvodce instalací aplikací na Samsung Smart TV s Tizenem. Vyhl
 
 | 1. Stáhněte instalátor do počítače | 2. Stáhněte aplikaci pro TV |
 | --- | --- |
-| [Windows x64 · EXE](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-Windows-x64.exe) · [Mac Apple Silicon · ZIP](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-macOS-arm64.zip) | Sosáč Player pro Tizen 4.0+ · [WGT](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.wgt) nebo [ZIP](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.zip) |
+| [Windows x64 · EXE](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-Windows-x64.exe) · [Mac Apple Silicon · ZIP](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-macOS-arm64.zip) | [Stáhnout nejnovější WGT pro Tizen 4.0+](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.wgt) |
 
-Na Windows spusťte EXE, na Macu rozbalte ZIP s instalátorem. **ZIP s přehrávačem nerozbalujte.** Windows EXE nemá podpis Authenticode, macOS používá místní podpis bez notarizace. Otisky souborů najdete v [posledním vydání](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest).
+Na Windows spusťte EXE, na Macu rozbalte ZIP s instalátorem. **Soubor WGT vyberte přímo v instalátoru.** Windows EXE nemá podpis Authenticode, macOS používá místní podpis bez notarizace. Otisky souborů najdete v [posledním vydání](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest).
 
 <p align="center">
   <img src="instalator.png" width="640" alt="Sosáč TV Installer 0.3.3 se zvoleným přehrávačem ve formátu WGT před podpisem a instalací na Samsung TV"><br>
@@ -32,10 +32,10 @@ V Nastavení systému → Soukromí a zabezpečení → Místní síť povolte *
 
 ## Vývoj
 
-V kořeni repozitáře spusťte `npm ci`, ve složce `tv-installer` pak `npm ci`, `npm test`, `npm run mac` a `npm run win`. Referenční prostředí: macOS Apple Silicon a Node.js 26. Testy si připravují vlastní zkušební balíček. Instalátor žádnou TV aplikaci neobsahuje ani nestahuje. Verze 0.3.3 zná otisk SHA-256 veřejného ZIPu Sosáč Player 1.0.12. U novějších vydání ověřte otisk proti příslušnému vydání přehrávače.
+V kořeni repozitáře spusťte `npm ci`, ve složce `tv-installer` pak `npm ci`, `npm test`, `npm run mac` a `npm run win`. Referenční prostředí: macOS Apple Silicon a Node.js 26. Testy si připravují vlastní zkušební balíček. Instalátor žádnou TV aplikaci neobsahuje ani nestahuje. Verze 0.3.3 zná otisk SHA-256 veřejného balíčku Sosáč Player 1.0.12. U novějších vydání ověřte otisk proti příslušnému vydání přehrávače.
 
 ## Licence a zdroje
 
-Zdrojový kód instalátoru je k dispozici pod [GNU GPL verze 3](LICENSE) bez záruky. Licence instalátoru se nevztahuje na samostatně stahovaný [Sosáč Player](https://github.com/Hradlo/SosacPlayer-Public).
+Zdrojový kód instalátoru je k dispozici pod [GNU GPL verze 3](LICENSE) bez záruky. Licence instalátoru se nevztahuje na samostatně stahovaný Sosáč Player.
 
 Použité zdroje: [tizen.js](https://github.com/reisxd/tizen.js/tree/45b00106149d0c8eff74ead4a979c909dd80efd6) (GPL-3.0-only, podpis a CSR), popis komunikace s účtem a CA v [tizen-cert-cli](https://github.com/gifflet/tizen-cert-cli), veřejné certifikáty CA z [Samsung Certificate Extension 2.0.75](https://download.tizen.org/sdk/extensions/tizen-certificate-extension_2.0.75.zip). Dostupnost rozhraní Samsungu se může změnit. Do hlášení problémů nevkládejte přihlašovací údaje, klíče, DUID ani uložený profil.
