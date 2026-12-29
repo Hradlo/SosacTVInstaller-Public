@@ -4,9 +4,14 @@ Neoficiální průvodce instalací aplikací na Samsung Smart TV s Tizenem. Vyhl
 
 | 1. Stáhněte instalátor do počítače | 2. Stáhněte aplikaci pro TV |
 | --- | --- |
-| [Windows x64 · EXE](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-Windows-x64.exe) · [Mac Apple Silicon · ZIP](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-macOS-arm64.zip) | [Sosáč Player · Tizen 4.0+](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.zip) |
+| [Windows x64 · EXE](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-Windows-x64.exe) · [Mac Apple Silicon · ZIP](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest/download/SosacTVInstaller-macOS-arm64.zip) | Sosáč Player pro Tizen 4.0+ · [WGT](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.wgt) nebo [ZIP](https://github.com/Hradlo/SosacPlayer-Public/releases/latest/download/SosacPlayer-Tizen.zip) |
 
 Na Windows spusťte EXE, na Macu rozbalte ZIP s instalátorem. **ZIP s přehrávačem nerozbalujte.** Windows EXE nemá podpis Authenticode, macOS používá místní podpis bez notarizace. Otisky souborů najdete v [posledním vydání](https://github.com/Hradlo/SosacTVInstaller-Public/releases/latest).
+
+<p align="center">
+  <img src="instalator.png" width="640" alt="Sosáč TV Installer 0.3.3 se zvoleným přehrávačem ve formátu WGT před podpisem a instalací na Samsung TV"><br>
+  <em>Ukázka před instalací. IP adresy a identifikátor TV jsou ilustrační.</em>
+</p>
 
 ## Instalace a aktualizace
 
