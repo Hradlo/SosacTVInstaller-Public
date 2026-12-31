@@ -4,7 +4,11 @@ const firstInstall = $('info').textContent
 let target, chosen
 installer.version().then(version=>$('version').textContent=`Verze instalátoru ${version}`)
 installer.logo().then(data=>$('logo').src='data:image/png;base64,'+data)
-installer.ips().then(ips=>$('ips').textContent=ips.join(' / ') || 'Připojte počítač k místní síti a otevřete aplikaci znovu.')
+async function showComputerIPs() {
+  const ips = await installer.ips()
+  $('ips').textContent = ips.join(' / ') || 'Připojte počítač k místní síti a zopakujte hledání.'
+}
+showComputerIPs()
 function statusText(text,error=false) {
   $('status').className = error ? 'error' : ''
   $('status').textContent = text
@@ -35,7 +39,12 @@ function list(devices) {
 async function run(command,ip) {
   const picking = command==='choose'
   if (!picking && command!=='install') resetTV()
-  if (command==='find') list([])
+  if (command==='find') {
+    list([])
+    manual(false)
+    $('ip').value = ''
+    showComputerIPs()
+  }
   document.querySelectorAll('button,input').forEach(el=>el.disabled=true)
   try {
     const result = await installer.action(command,ip)

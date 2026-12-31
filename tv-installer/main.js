@@ -34,42 +34,32 @@ async function action(event, command, ip) {
       stage('Kontroluji obsah balíčku…','Vyberte platný ZIP nebo WGT pro Tizen TV s config.xml v kořeni (max. 32 MB).')
       if (!/\.(zip|wgt)$/i.test(filename) || fs.statSync(filename).size>limit) throw Error()
       const bytes = await fs.promises.readFile(filename)
-      const verified = digest(bytes)==='2f815e1b9b641c460c3f6799a39987fca0ed93a14084a36d27ea77ed9fec5b06'
+      const verified = [
+        '2f815e1b9b641c460c3f6799a39987fca0ed93a14084a36d27ea77ed9fec5b06',
+        '96133fc55ffb47bc996bc4619a8f94ec24c41d2e4d9e69a6ad348ab53172d1a7',
+        'a3d3a3f470976c16dc032174a082be159d5138203329ae7e47c48f85eb88aae8'
+      ].includes(digest(bytes))
       chosen = await widget(bytes)
       return {label:`${chosen.name} · ${chosen.id}`,version:chosen.version,filename:path.basename(filename),verified}
     }
     if (command === 'find' || command === 'check') {
       selected = null
-      const lastTV = path.join(app.getPath('userData'),'last-tv.json')
-      let previous
       if (command === 'find') {
         stage('Hledám Samsung TV v místní síti…','Zkontrolujte připojení počítače a povolte instalátoru přístup k místní síti.')
-        let devices
-        try { devices = await discover() } catch { devices = null }
-        if (devices?.length) {
-          if (devices.length !== 1) return {devices}
-          ip = devices[0]
-        } else {
-          try { previous = JSON.parse(fs.readFileSync(lastTV,'utf8')) } catch {}
-          if (!local(previous?.ip)) {
-            if (!devices) throw Error()
-            return {devices}
-          }
-          ip = previous.ip
-        }
+        const devices = await discover()
+        if (devices.length !== 1) return {devices}
+        ip = devices[0]
       }
       if (!local(ip)) return {error:'Zadejte místní IP adresu televize, například 192.168.1.25.'}
-      const label = previous ? 'Zkouším poslední ověřenou TV' : command==='find' ? 'TV nalezena, ověřuji připojení' : 'Připojuji se k TV'
-      const failure = `${command==='find' && !previous ? 'TV nalezena, ale připojení selhalo' : 'Připojení k TV selhalo'} (${ip}). V Developer Mode ověřte Host PC IP: ${ips().join(' / ')}. Poté TV restartujte.`
+      const label = command==='find' ? 'TV nalezena, ověřuji připojení' : 'Připojuji se k TV'
+      const failure = `${command==='find' ? 'TV nalezena, ale připojení selhalo' : 'Připojení k TV selhalo'} (${ip}). V Developer Mode ověřte Host PC IP: ${ips().join(' / ')}. Poté TV restartujte.`
       stage(`${label} (${ip})…`,failure)
       try { tv = await connect(ip) } catch {
         stage(`TV ${ip} zatím neodpověděla. Opakuji připojení…`,failure)
         await delay(800)
         try { tv = await connect(ip) } catch { return {error:failure,ip} }
       }
-      if (previous && digest(tv.duid)!==previous.hash) return {error:'Na poslední adrese je jiná TV. Ověřte její IP ručně.'}
       const file = path.join(app.getPath('userData'),digest(tv.duid)+'.profile')
-      try { fs.writeFileSync(lastTV,JSON.stringify({ip,hash:digest(tv.duid)}),{mode:0o600}) } catch {}
       selected = {ip,duid:tv.duid,file}
       return {ip,device:`${ip}  ·  DUID …${tv.duid.slice(-6)}`,known:fs.existsSync(file)}
     }

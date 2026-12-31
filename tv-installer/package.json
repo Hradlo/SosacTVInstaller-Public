@@ -1,5 +1,5 @@
 {
-  "name":"sosac-tv-installer","version":"0.3.3","private":true,
+  "name":"sosac-tv-installer","version":"0.3.4","private":true,
   "license":"GPL-3.0-only",
   "description":"Průvodce instalací Sosáče pro Samsung TV",
   "author":"Sosac Player","productName":"Sosac TV Installer","main":"main.js",

@@ -20,7 +20,7 @@ Windows x64 a macOS Apple Silicon. Na cílovém počítači není potřeba Tizen
 **Musí být na TV stejný účet Samsung?** [Návod Samsungu k certifikátům](https://developer.samsung.com/smarttv/develop/getting-started/setting-up-sdk/creating-certificates.html) shodu účtů neuvádí jako podmínku. K vydání certifikátu potřebujete účet Samsung Developers a identifikátor cílové TV (DUID), který instalátor načte automaticky. Při aktualizaci potřebujete původní certifikát autora. Samotné přihlášení ke stejnému účtu ho neobnoví.
 
 1. V Aplikacích na TV zadejte 12345, zapněte Developer Mode, zadejte adresu počítače a restartujte TV. Pokud kód nereaguje, zkuste ho v **Aplikace → Nastavení aplikací**. Při více adresách vyberte tu ze stejné sítě jako TV.
-2. Klikněte na **Vyhledat televizi**. Pokud přes SSDP odpoví více televizí, vyberte jednu podle IP. Od verze 0.3.1 hledá instalátor dvakrát a lokálně si pamatuje IP a otisk DUID poslední ověřené TV. Když na hledání nikdo neodpoví, zkusí poslední adresu a zkontroluje shodu zařízení. Při prvním použití můžete zvolit **Zadat IP ručně**. Pokud macOS blokuje přístup, povolte aplikaci v Nastavení systému → Soukromí a zabezpečení → Místní síť. Před přenosem se DUID znovu ověřuje.
+2. Klikněte na **Vyhledat televizi**. Při každém hledání instalátor obnoví adresu počítače a vyhledá Samsung TV v aktuální síti. Jednu nalezenou TV rovnou ověří, při více televizích vyberte jednu podle IP. Pokud se TV neohlásí, můžete **Zadat IP ručně**. Pokud macOS blokuje přístup, povolte aplikaci v Nastavení systému → Soukromí a zabezpečení → Místní síť. Před přenosem se DUID znovu ověřuje.
 3. Přes **Vybrat** zvolte důvěryhodnou webovou aplikaci Tizen TV (ZIP nebo WGT do 32 MB, po rozbalení do 64 MB, `config.xml` v kořeni). Záhlaví ukazuje verzi instalátoru. U souboru zkontrolujte název, verzi z `config.xml` a ID. Instalátor nahradí podpisy v pracovní kopii a původní soubor zachová.
 4. Zvolte **Podepsat a nainstalovat**. Při první instalaci se v prohlížeči přihlaste k Samsung Developers a vraťte se do instalátoru. Při aktualizaci instalátor zkontroluje uložený podpis. Nechte TV zapnutou až do potvrzení instalace.
 
@@ -32,7 +32,7 @@ V Nastavení systému → Soukromí a zabezpečení → Místní síť povolte *
 
 ## Vývoj
 
-V kořeni repozitáře spusťte `npm ci`, ve složce `tv-installer` pak `npm ci`, `npm test`, `npm run mac` a `npm run win`. Referenční prostředí: macOS Apple Silicon a Node.js 26. Testy si připravují vlastní zkušební balíček. Instalátor žádnou TV aplikaci neobsahuje ani nestahuje. Verze 0.3.3 zná otisk SHA-256 veřejného balíčku Sosáč Player 1.0.12. U novějších vydání ověřte otisk proti příslušnému vydání přehrávače.
+V kořeni repozitáře spusťte `npm ci`, ve složce `tv-installer` pak `npm ci`, `npm test`, `npm run mac` a `npm run win`. Referenční prostředí: macOS Apple Silicon a Node.js 26. Testy si připravují vlastní zkušební balíček. Instalátor žádnou TV aplikaci neobsahuje ani nestahuje. Verze 0.3.4 zná otisky SHA-256 veřejných balíčků Sosáč Player 1.0.12 až 1.0.14. U novějších vydání ověřte otisk proti příslušnému vydání přehrávače.
 
 ## Licence a zdroje
 
